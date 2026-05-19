@@ -72,20 +72,6 @@ func InternalServerError(w http.ResponseWriter, err error) {
 	encodeErrorBody(w, err)
 }
 
-func validationError(w http.ResponseWriter, err error) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusUnprocessableEntity)
-
-	encodeErrorBody(w, err)
-}
-
-func genericError(w http.ResponseWriter, err error) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusBadRequest)
-
-	encodeErrorBody(w, err)
-}
-
 func NotFound(w http.ResponseWriter, err error) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusNotFound)
